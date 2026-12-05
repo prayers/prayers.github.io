@@ -27,6 +27,7 @@
 - [马可福音结构分析](./神学文章/马可福音结构分析.html)
 - [为什么彼得回来了而犹大没有](./神学文章/为什么彼得回来了而犹大没有.html)
 - [关于拔示巴的故事](./神学文章/关于拔示巴的故事.html)
+- [神经过](./神学文章/神经过.html)
 
 <div id="dailyVersesWrapper"></div>
 <script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经过 · 一条贯穿新旧约的救赎史母题</title>
+<style>
+  :root{
+    --bg:#0b1a2e;
+    --bg2:#0f2540;
+    --gold:#d9b25a;
+    --gold-soft:#e8cd88;
+    --ink:#eef3fa;
+    --ink-soft:#b9c6d8;
+    --line:rgba(217,178,90,.28);
+    --card:rgba(255,255,255,.045);
+    --card-line:rgba(217,178,90,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    background:radial-gradient(circle at 50% -10%,#163156 0%,var(--bg) 55%,#081321 100%);
+    color:var(--ink);
+    line-height:1.85;
+    padding:0 0 80px;
+  }
+  header{
+    text-align:center;
+    padding:70px 20px 46px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  header .lang{
+    font-size:15px;letter-spacing:6px;color:var(--gold);
+    margin-bottom:14px;
+  }
+  header h1{
+    font-size:64px;font-weight:700;letter-spacing:14px;
+    color:var(--gold-soft);
+    text-shadow:0 0 26px rgba(217,178,90,.35);
+  }
+  header .sub{
+    margin-top:16px;font-size:17px;color:var(--ink-soft);letter-spacing:2px;
+  }
+  header .verse{
+    margin-top:26px;font-size:15px;color:var(--gold-soft);
+    font-style:italic;opacity:.9;
+  }
+  main{max-width:920px;margin:0 auto;padding:0 22px;}
+
+  section{margin-top:54px;}
+  .sec-title{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+  }
+  .sec-title .num{
+    flex:none;width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--gold);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .sec-title h2{
+    font-size:24px;color:var(--gold-soft);letter-spacing:2px;font-weight:600;
+  }
+  .sec-title .tag{
+    margin-left:auto;font-size:12px;color:var(--ink-soft);
+    border:1px solid var(--line);padding:3px 10px;border-radius:20px;
+  }
+
+  p.lead{color:var(--ink-soft);font-size:16px;margin-bottom:18px;}
+  .em-gold{color:var(--gold-soft);font-weight:600;}
+  .em-heb{color:var(--gold);font-weight:600;font-family:"Noto Serif SC",serif;}
+
+  .intro-box{
+    background:var(--card);border:1px solid var(--card-line);
+    border-radius:12px;padding:26px 28px;margin-top:34px;
+  }
+  .intro-box p{color:var(--ink-soft);font-size:16px;}
+  .intro-box p+p{margin-top:12px;}
+
+  table{
+    width:100%;border-collapse:collapse;margin-top:8px;
+    font-size:15px;
+  }
+  thead th{
+    background:rgba(217,178,90,.14);
+    color:var(--gold-soft);font-weight:600;
+    padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);
+    letter-spacing:1px;
+  }
+  tbody td{
+    padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.07);
+    color:var(--ink-soft);vertical-align:top;
+  }
+  tbody tr:nth-child(even){background:rgba(255,255,255,.02);}
+  td .ref{color:var(--gold);font-weight:600;white-space:nowrap;}
+  td .gk{color:var(--gold-soft);font-style:italic;font-size:13px;}
+  table .key-row td{background:rgba(217,178,90,.08);}
+
+  .note{
+    margin-top:18px;padding:14px 18px;
+    border-left:3px solid var(--gold);
+    background:rgba(217,178,90,.06);
+    border-radius:0 8px 8px 0;
+    color:var(--ink-soft);font-size:15px;
+  }
+  .warn{
+    margin-top:18px;padding:14px 18px;
+    border-left:3px solid #c96a5a;
+    background:rgba(201,106,90,.08);
+    border-radius:0 8px 8px 0;
+    color:var(--ink-soft);font-size:15px;
+  }
+  .note b,.warn b{color:var(--gold-soft);}
+
+  .tier{
+    background:var(--card);border:1px solid var(--card-line);
+    border-radius:12px;padding:22px 24px;margin-top:18px;
+  }
+  .tier h3{color:var(--gold-soft);font-size:18px;margin-bottom:10px;}
+  .tier .tagline{font-size:13px;color:var(--gold);margin-bottom:12px;letter-spacing:1px;}
+  ul.verses{list-style:none;margin:6px 0 4px;}
+  ul.verses li{
+    padding:7px 0 7px 20px;position:relative;color:var(--ink-soft);font-size:15px;
+  }
+  ul.verses li::before{
+    content:"✦";position:absolute;left:0;color:var(--gold);font-size:12px;top:9px;
+  }
+  ul.verses li .r{color:var(--gold);font-weight:600;}
+
+  .closing{
+    margin-top:56px;text-align:center;
+    padding:30px 24px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .closing p{
+    font-size:19px;color:var(--gold-soft);letter-spacing:1px;line-height:2;
+  }
+  footer{
+    text-align:center;margin-top:40px;color:var(--ink-soft);
+    font-size:13px;opacity:.7;
+  }
+  @media(max-width:640px){
+    header h1{font-size:44px;letter-spacing:8px;}
+    main{padding:0 14px;}
+    table{font-size:13px;}
+    thead th,tbody td{padding:9px 8px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang">עָבַר &nbsp;·&nbsp; παρέρχομαι</div>
+  <h1>经 过</h1>
+  <div class="sub">一条贯穿新旧约的救赎史母题</div>
+  <div class="verse">“我要使我一切的恩慈在你面前经过，也要在你面前宣告我耶和华的名。” —— 出埃及记 33:19</div>
+</header>
+
+<main>
+  <div class="intro-box">
+    <p>“经过”（希伯来文 <span class="em-heb">עָבַר</span>，希腊文 <span class="em-heb">παρέρχομαι</span>）不是随手一用的动作词。在七十士译本里，它被固定成**神显现（theophany）的专门术语**——意思是：神真的来了，却没有被完全看见；神主动临在，却用一种受造界能承受的方式临在。</p>
+    <p>它同时说出两件相反的话：<span class="em-gold">神真的经过，神也真的隐藏</span>。从西奈山的磐石穴，到加利利的海面，再到以马忤斯的黄昏，这一个词把整条救赎史串了起来。</p>
+  </div>
+
+  <!-- 第一档 -->
+  <section>
+    <div class="sec-title">
+      <div class="num">一</div>
+      <h2>同词 · 同神学用法</h2>
+      <span class="tag">παρέρχομαι = 神显现</span>
+    </div>
+    <p class="lead">这一档是<b class="em-gold">最严格意义的“相同用法”</b>：七十士译本与新约都用 παρέρχομαι，且都是“神主动经过、启示自己、同时保留隐藏”的显现语境。</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">经文</th>
+          <th style="width:24%">“经过”的动作</th>
+          <th style="width:30%">显现的内容</th>
+          <th style="width:26%">人的反应</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="key-row">
+          <td><span class="ref">出埃及记 33:19</span><br><span class="gk">παρελθεῖν</span></td>
+          <td>神使一切的恩慈在摩西面前“经过”</td>
+          <td>宣告耶和华的名：“要恩待谁就恩待谁”</td>
+          <td>摩西求见神的荣耀</td>
+        </tr>
+        <tr>
+          <td><span class="ref">出埃及记 33:22</span><br><span class="gk">παρέλθῃ / παρέλθω</span></td>
+          <td>神的荣耀“经过”，神用手遮掩摩西</td>
+          <td>只见神的背，不见神的面</td>
+          <td>被保护性地遮盖在磐石穴中</td>
+        </tr>
+        <tr class="key-row">
+          <td><span class="ref">出埃及记 34:6</span><br><span class="gk">παρέλθῃ</span></td>
+          <td>耶和华在摩西面前“经过”并宣告</td>
+          <td>“耶和华，耶和华，是有怜悯有恩典的神……”</td>
+          <td>摩西急忙俯伏下拜</td>
+        </tr>
+        <tr>
+          <td><span class="ref">列王纪上 19:11</span><br><span class="gk">παρελθεῖν</span></td>
+          <td>耶和华从以利亚面前“经过”</td>
+          <td>烈风、地震、火中都不在，末后有微小声音</td>
+          <td>以利亚用外衣蒙脸，站在洞口</td>
+        </tr>
+        <tr>
+          <td><span class="ref">约伯记 9:8, 11</span><br><span class="gk">παρέρχῃ</span></td>
+          <td>神“从我旁边经过”，人却看不见</td>
+          <td>神独自步行在海浪之上（9:8）</td>
+          <td>约伯自认无法与神答辩</td>
+        </tr>
+        <tr class="key-row">
+          <td><span class="ref">马可福音 6:48</span><br><span class="gk">παρελθεῖν</span></td>
+          <td>耶稣在海面上走，“想要经过”他们</td>
+          <td>“是我（我是），不要怕”（6:50）</td>
+          <td>门徒惊慌，以为是鬼怪</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>关键观察：</b>出埃及记 33 章的这一个词，在七十士译本里被固定成神显现的专门术语——它不是“忽略、冷淡路过”，而是“神在，却用受造界能承受的方式临在”。列王纪上 19 章是同一词、同一动作的重演；约伯记 9 章把它与“践踏海浪”并置；马可福音 6 章把<b>行走海上 + 想要经过</b>两个元素合在耶稣身上一次完成——加利利的海面由此变成西奈山。
+    </div>
+    <div class="note">
+      <b>补充参照：</b>创世记 18 章（亚伯拉罕在幔利橡树接待三位客旅）同词表中也被列为 παρέρχομαι 的显现用法，可作旁证，但对“经过”动作本身的刻画不如上述几处直接。
+    </div>
+  </section>
+
+  <!-- 第二档 -->
+  <section>
+    <div class="sec-title">
+      <div class="num">二</div>
+      <h2>同源词根 · 转向救赎义</h2>
+      <span class="tag">עָבַר = 越过 / 逾越</span>
+    </div>
+    <p class="lead">这一档是同一个希伯来字根 <span class="em-heb">עָבַר</span>，七十士译本也常译作 παρέρχομαι，但神学义<b class="em-gold">从“荣耀显现”转到了“救赎性越过”</b>——方向相反，却同样构成救赎。</p>
+    <div class="tier">
+      <h3>旧约：审判中的“越过”</h3>
+      <div class="tagline">出埃及记 12:23 · παρελεύσεται</div>
+      <ul class="verses">
+        <li><span class="r">出 12:23</span> —— “耶和华要越过那门，不容灭命者进你们的房屋。”这是“逾越节”名字本身：神因门框上羔羊之血而<b>越过不进入</b>，使人免于死亡。</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <h3>新约：越过落在基督身上</h3>
+      <div class="tagline">新约不再用 παρέρχομαι，而把“越过”成全于十架</div>
+      <ul class="verses">
+        <li><span class="r">哥林多前书 5:7</span> —— “我们逾越节的羔羊基督，已经被杀献祭了。”</li>
+        <li><span class="r">约翰福音 1:29</span> —— “看哪，神的羔羊，除去世人罪孽的！”</li>
+        <li><span class="r">希伯来书 11:28</span> —— “他因着信，就守逾越节、行洒血的礼，免得那灭长子的临近他们。”</li>
+      </ul>
+    </div>
+    <div class="note">
+      <b>关键区分：</b>第一档的“经过”是神<b>主动现身</b>；第二档的“越过”是神<b>主动不现身（越过不进入）</b>。两者方向相反，但都构成救赎，读时必须分栏，不能把出 33 的荣耀显现与出 12 的逾越羔羊当成同一件事。
+    </div>
+  </section>
+
+  <!-- 第三档 -->
+  <section>
+    <div class="sec-title">
+      <div class="num">三</div>
+      <h2>叙事母题 · 词不同而形同</h2>
+      <span class="tag">经过而不强留</span>
+    </div>
+    <p class="lead">这一档<b class="em-gold">不是同一个希腊动词</b>，但保留了“神作势经过、等人回应”的同一叙事结构，作为救赎史的收尾读最完整。</p>
+    <div class="tier">
+      <h3>路加福音 24:28</h3>
+      <div class="tagline">προσεποιήσατο πορρωτέρω πορεύεσθαι（好像要往前面去）</div>
+      <ul class="verses">
+        <li>动词是 προσποιέομαι（假装、作出样子），<b>不是</b> παρέρχομαι——严格说不属于同一词用法。</li>
+        <li>但叙事姿态完全平行：复活后的耶稣作势要经过，直到门徒强留“请同我们住下吧”，才在<b>掰饼</b>时让他们的眼睛明亮（24:30-31）。</li>
+        <li>可搭配参照：约翰福音 20 章对抹大拉的马利亚“不要摸我”的短暂临在；使徒行传 1 章升天时“被接去”——都是复活后耶稣以“将要离开”的方式临在，构成救赎史的收束姿态。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 汇总 -->
+  <section>
+    <div class="sec-title">
+      <div class="num">结</div>
+      <h2>三档合起来看</h2>
+      <span class="tag">查经 · 讲道建议</span>
+    </div>
+    <div class="tier">
+      <ul class="verses">
+        <li><b class="em-gold">第一档（同词同义）</b>：出 33:19、出 33:22、出 34:6、王上 19:11、伯 9:11、可 6:48 —— 核心清单，直接支撑“经过 = 神显现”。</li>
+        <li><b class="em-gold">第二档（同源转救赎）</b>：出 12:23 逾越；新约林前 5:7、约 1:29、来 11:28 成全 —— 扩展清单，看见“经过”的另一面。</li>
+        <li><b class="em-gold">第三档（母题平行）</b>：路 24:28 及其复活后临在场景 —— 收尾清单，把“经过”推到救赎史终点。</li>
+      </ul>
+    </div>
+    <div class="warn">
+      <b>易混淆提醒：</b>新约其他用到 παρέρχομαι 的经文（如太 5:18“天地废去”、林后 5:17“旧事已过”、雅 1:10“草必枯干过去”等）是<b>“过去、消逝”的普通用法</b>，与“神显现”的专门用法不是一回事。判断标准：主语是不是神/基督？动作是不是在向人启示自己？两者都满足，才算入第一档。
+    </div>
+  </section>
+
+  <div class="closing">
+    <p>“经过”是神性的移动，<br>“留下”是恩典的停留。<br>神经过 → 耶稣经过 → 耶稣经过而又被邀请留下。</p>
+  </div>
+
+  <footer>经过 · 新旧约母题整理 · עָבַר / παρέρχομαι</footer>
+</main>
+</body>
+</html>
