@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四福音使徒象征体系 · Tetramorph</title>
+<style>
+  :root{
+    --ink:#2a2320;
+    --ink-soft:#5a504a;
+    --gold:#a67c2e;
+    --gold-light:#c99a3f;
+    --parchment:#f4ecd8;
+    --parchment-2:#efe4c9;
+    --burgundy:#6d2832;
+    --blue:#2f4a5f;
+    --green:#3f5a3a;
+    --line:#cbb98c;
+    --card:#fffdf6;
+    --shadow:0 6px 24px rgba(60,40,20,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    color:var(--ink);
+    line-height:1.8;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(166,124,46,.06), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(109,40,50,.05), transparent 40%),
+      var(--parchment);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ===== Header ===== */
+  header.hero{
+    position:relative;
+    text-align:center;
+    padding:80px 24px 60px;
+    background:
+      linear-gradient(180deg, rgba(47,74,95,.92), rgba(42,35,32,.95)),
+      radial-gradient(circle at 50% 50%, rgba(201,154,63,.25), transparent 60%);
+    color:#f4ecd8;
+    overflow:hidden;
+  }
+  header.hero .glyphs{
+    display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+    margin-bottom:28px;font-size:2.4rem;
+    opacity:.85;
+  }
+  header.hero .glyphs span{
+    width:70px;height:70px;line-height:70px;
+    border:1px solid rgba(244,236,216,.4);
+    border-radius:50%;
+    display:inline-block;
+  }
+  header.hero h1{
+    font-size:2.6rem;letter-spacing:.15em;font-weight:600;
+    margin-bottom:12px;
+  }
+  header.hero .greek{color:var(--gold-light);font-size:1.1rem;letter-spacing:.2em;margin-bottom:8px}
+  header.hero .sub{font-size:1.05rem;opacity:.85;max-width:640px;margin:0 auto}
+
+  /* ===== Nav ===== */
+  nav.toc{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,236,216,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc ul{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+    list-style:none;max-width:960px;margin:0 auto;padding:10px 16px;
+  }
+  nav.toc a{
+    text-decoration:none;color:var(--ink-soft);
+    font-size:.86rem;padding:6px 12px;border-radius:4px;
+    transition:.2s;letter-spacing:.05em;
+  }
+  nav.toc a:hover{background:var(--burgundy);color:#f4ecd8}
+
+  /* ===== Sections ===== */
+  section{padding:56px 0 8px}
+  h2{
+    font-size:1.7rem;color:var(--burgundy);
+    border-left:5px solid var(--gold);
+    padding-left:14px;margin-bottom:24px;letter-spacing:.08em;
+  }
+  h3{font-size:1.2rem;color:var(--blue);margin:20px 0 10px}
+  p{margin-bottom:14px;color:var(--ink);text-align:justify}
+  .lead{font-size:1.08rem;color:var(--ink-soft)}
+
+  /* ===== Symbol cards ===== */
+  .evangelists{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px;
+  }
+  .ev-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:24px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .ev-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(60,40,20,.18)}
+  .ev-card .icon{
+    font-size:3rem;text-align:center;margin-bottom:8px;
+  }
+  .ev-card h3{text-align:center;margin:4px 0 2px;color:var(--burgundy);font-size:1.35rem}
+  .ev-card .beast{text-align:center;color:var(--gold);font-size:.9rem;letter-spacing:.1em;margin-bottom:12px}
+  .ev-card .meta{
+    display:flex;justify-content:space-around;
+    border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
+    padding:8px 0;margin:10px 0;font-size:.82rem;color:var(--ink-soft);
+  }
+  .ev-card .meta b{display:block;color:var(--blue);font-size:1rem}
+  .ev-card p{font-size:.92rem;margin:0}
+  .ev-card.matthew{border-top:4px solid #c99a3f}
+  .ev-card.mark{border-top:4px solid #6d2832}
+  .ev-card.luke{border-top:4px solid #3f5a3a}
+  .ev-card.john{border-top:4px solid #2f4a5f}
+
+  /* ===== Timeline ===== */
+  .timeline{position:relative;margin-top:12px;padding-left:8px}
+  .timeline::before{
+    content:"";position:absolute;left:120px;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg,var(--gold),var(--burgundy));
+  }
+  .tl-item{position:relative;padding:0 0 28px 140px;min-height:40px}
+  .tl-item .era{
+    position:absolute;left:0;top:0;width:104px;text-align:right;
+    font-weight:600;color:var(--burgundy);font-size:.9rem;line-height:1.4;
+  }
+  .tl-item .dot{
+    position:absolute;left:114px;top:6px;width:14px;height:14px;
+    border-radius:50%;background:var(--gold-light);
+    border:3px solid var(--parchment);box-shadow:0 0 0 2px var(--gold);
+  }
+  .tl-item .body{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:8px;padding:14px 18px;box-shadow:var(--shadow);
+  }
+  .tl-item .body h4{color:var(--blue);margin-bottom:6px;font-size:1.05rem}
+
+  /* ===== Table ===== */
+  table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);
+    box-shadow:var(--shadow);border-radius:8px;overflow:hidden;font-size:.9rem}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--burgundy);color:#f4ecd8;font-weight:600;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:rgba(203,185,140,.10)}
+  td.hl{color:var(--burgundy);font-weight:600}
+
+  /* ===== Callout ===== */
+  .callout{
+    background:linear-gradient(135deg,rgba(201,154,63,.14),rgba(109,40,50,.08));
+    border-left:4px solid var(--gold);
+    padding:16px 20px;border-radius:0 8px 8px 0;margin:18px 0;
+  }
+  .callout .q{font-style:italic;color:var(--ink-soft);margin-bottom:6px}
+  blockquote{
+    border-left:3px solid var(--gold);padding:6px 16px;margin:12px 0;
+    color:var(--ink-soft);font-style:italic;background:rgba(203,185,140,.08);
+  }
+  .verse{color:var(--blue);font-weight:600;font-style:normal}
+
+  .two-col{columns:2;column-gap:28px}
+  .two-col p{break-inside:avoid}
+
+  ul.plain{list-style:none;padding-left:0}
+  ul.plain li{padding:6px 0 6px 22px;position:relative}
+  ul.plain li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+
+  /* ===== Footer ===== */
+  footer{
+    margin-top:60px;padding:32px 24px;
+    background:linear-gradient(180deg,rgba(42,35,32,.9),rgba(42,35,32,.97));
+    color:#d8ccb0;text-align:center;font-size:.85rem;
+  }
+  footer .glyphs{font-size:1.4rem;margin-bottom:10px;letter-spacing:.4em}
+  footer a{color:var(--gold-light);text-decoration:none}
+
+  @media(max-width:680px){
+    .evangelists{grid-template-columns:1fr}
+    .two-col{columns:1}
+    .timeline::before{left:56px}
+    .tl-item{padding-left:74px}
+    .tl-item .era{width:46px;font-size:.75rem}
+    .tl-item .dot{left:50px}
+    header.hero h1{font-size:1.8rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glyphs">
+    <span>👤</span><span>🦁</span><span>🐂</span><span>🦅</span>
+  </div>
+  <div class="greek">ΤΕΤΡΑΜΟΡΦΟΣ · TETRAMORPH</div>
+  <h1>四福音使徒象征体系</h1>
+  <p class="sub">人、狮、牛、鹰——从先知异象到中世纪艺术，四位福音书作者的图像学旅程</p>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#overview">概览</a></li>
+    <li><a href="#symbols">四大象征</a></li>
+    <li><a href="#bible">圣经原型</a></li>
+    <li><a href="#history">发展历史</a></li>
+    <li><a href="#schemes">对应方案</a></li>
+    <li><a href="#art">艺术应用</a></li>
+    <li><a href="#meaning">神学意涵</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <!-- 概览 -->
+  <section id="overview">
+    <h2>一、什么是四联像</h2>
+    <p class="lead"><b>四联像（Tetramorph）</b>源自希腊语 τέτρα（tetra，"四"）与 μορφή（morphē，"形态"），字面意为"四重形态"。在基督教艺术与释经传统中，它指的是由<b>带翼的人、狮子、牛（牛犊）、鹰</b>这四种形象构成的一组象征，分别代表《马太福音》《马可福音》《路加福音》《约翰福音》四位福音书作者。</p>
+    <p>这个概念并非一次成型，而是经历了<b>圣经异象 → 教父释经 → 图像定型 → 中世纪普及</b>四个阶段，前后跨度上千年。它既可指融四种形态于一身的<b>复合生物</b>（贴近以西结的异象），也可指四个独立形象的组合（沿用启示录的分离式构图，基督教艺术中更常见）。</p>
+    <div class="callout">
+      <p>📌 需要区分三个概念：<b>「四活物」</b>出自圣经异象，<b>「福音书作者象征」</b>是基督教对异象的诠释，二者含义重叠却<b>不能完全互换</b>——画四活物未必指福音作者，福音作者的肖像也未必带动物象征。</p>
+    </div>
+  </section>
+
+  <!-- 四大象征 -->
+  <section id="symbols">
+    <h2>二、四大象征与四位福音书作者</h2>
+    <p>今天通行的对号方案由哲罗姆（Jerome）确立，依据是每卷福音书<b>开篇内容</b>所凸显的基督形象：</p>
+    <div class="evangelists">
+
+      <div class="ev-card matthew">
+        <div class="icon">👼</div>
+        <h3>马太福音</h3>
+        <div class="beast">带翼的人 / 天使 · HOMO</div>
+        <div class="meta">
+          <div>代表<b>道成肉身</b></div>
+          <div>象征<b>人性</b></div>
+        </div>
+        <p>福音以耶稣的家谱与降生开头（"亚伯拉罕的后裔，大卫的子孙"），强调基督真实的人性。人形常被画成带翼天使，象征人性与神性的结合。</p>
+      </div>
+
+      <div class="ev-card mark">
+        <div class="icon">🦁</div>
+        <h3>马可福音</h3>
+        <div class="beast">狮子 · LEO</div>
+        <div class="meta">
+          <div>代表<b>复活</b></div>
+          <div>象征<b>君王权能</b></div>
+        </div>
+        <p>以"旷野里有人声呼喊"开篇，声如旷野中的狮吼，象征基督得胜的权能。中世纪传说幼狮生下三日由父狮吼活，故狮子也寓意复活。</p>
+      </div>
+
+      <div class="ev-card luke">
+        <div class="icon">🐂</div>
+        <h3>路加福音</h3>
+        <div class="beast">牛 / 牛犊 · VITULUS</div>
+        <div class="meta">
+          <div>代表<b>受难牺牲</b></div>
+          <div>象征<b>祭司职分</b></div>
+        </div>
+        <p>以圣殿祭司撒迦利亚献祭开头，牛是最常见的祭牲，象征基督在十字架上的牺牲与祭司工作。四象征中争议最小的对应关系。</p>
+      </div>
+
+      <div class="ev-card john">
+        <div class="icon">🦅</div>
+        <h3>约翰福音</h3>
+        <div class="beast">鹰 · AQUILA</div>
+        <div class="meta">
+          <div>代表<b>升天</b></div>
+          <div>象征<b>神性 / 圣灵</b></div>
+        </div>
+        <p>以"太初有道"开篇，如鹰高飞近天，直指基督的神性与道成肉身前的先存。鹰象征圣灵降临与教会的高举。</p>
+      </div>
+
+    </div>
+    <div class="callout">
+      <p>� wing 关于翅膀：圣经原文只明确说鹰"飞翔"，但艺术家为了让四个象征呼应以西结"四个活物都有翅膀"的描述，给<b>人、狮、牛也都加上了翅膀</b>——翅膀表示它们传达的是天上的启示，而非地上的凡兽。</p>
+    </div>
+  </section>
+
+  <!-- 圣经原型 -->
+  <section id="bible">
+    <h2>三、圣经原型：两处异象</h2>
+    <p>四联像的形象源头在圣经两处异象，两处描述其实<b>并不相同</b>，这一点对后续图像史至关重要。</p>
+
+    <h3>《以西结书》1:4-10（公元前6世纪）</h3>
+    <p>先知在巴比伦被掳期间，见从火云中显出四个活物，每个活物<b>各有四张脸、四只翅膀</b>——前面人脸、右面狮脸、左面牛脸、后面鹰脸，脚掌如牛犊之蹄，与"轮中套轮"的宝座战车同行。第10章明确把这四活物认定为<span class="verse">基路伯</span>，与约柜至圣所的守护天使同源，成为犹太教"梅尔卡巴（战车）神秘主义"的重要源泉。</p>
+    <blockquote>
+      "……各有四个脸面，四个翅膀。他们的腿是直的，脚掌好像牛犊之蹄……至于他们脸的模样，是人脸；四个都有狮子的脸在右边，牛的脸在左边，鹰的脸在后面。"——《以西结书》1:5-10
+    </blockquote>
+
+    <h3>《启示录》4:6-8（公元1世纪末）</h3>
+    <p>拔摩岛的约翰见天上宝座周围有四个<b>独立</b>的活物：第一个像狮子、第二个像牛犊、第三个脸面如人、第四个像飞鹰，各<b>六只翅膀</b>、遍体满眼，昼夜颂唱"圣哉、圣哉、圣哉"。此形象还令人联想到《以赛亚书》第6章六翼的撒拉弗。</p>
+    <blockquote>
+      "宝座前好像一个玻璃海……宝座当中和四围有四个活物，前后遍体都满了眼睛。第一个活物像狮子，第二个像牛犊，第三个脸面像人，第四个像飞鹰。"——《启示录》4:6-7
+    </blockquote>
+
+    <div class="callout">
+      <p>💡 <b>关键差别</b>：以西结的异象是"<b>一个活物四张脸</b>"，启示录是"<b>四个活物各一张脸</b>"。后来的基督教艺术基本采用了<b>启示录的分离式构图</b>——四位福音作者各带一个象征形象。</p>
+    </div>
+
+    <h3>更古老的近东背景</h3>
+    <p>这类"人面有翼复合守护兽"并非以色列独创。亚述宁鲁德、尼尼微王宫门口的人头有翼公牛、狮身人面像，叙利亚腓尼基的有翼狮身人面兽，波斯阿契美尼德的四翼人头牛足直立像，共同构成了四活物异象的<b>古代近东图像背景</b>。</p>
+  </section>
+
+  <!-- 发展历史 -->
+  <section id="history">
+    <h2>四、发展历史：上千年的一条脉络</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="era">公元前 6 世纪</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>以西结的宝座异象</h4>
+          <p>《以西结书》第1章记载四活物异象，四活物后认定为基路伯。此时并非"四福音象征"，只是神荣耀与宝座战车的彰显。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">公元 1 世纪末</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>启示录的重写</h4>
+          <p>《启示录》4章把四活物改写为四个独立形象（狮、牛犊、人、鹰），环绕天上宝座昼夜颂圣——成为后来艺术构图的主要依据。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">约 170–202 年</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>爱任纽首倡对应</h4>
+          <p>教父爱任纽（Irenaeus of Lyon）在《驳异端》中最早把四活物与四福音书关联，提出"四重形态的福音（tetramorphic Gospel）"。其方案为：人—马太、狮—约翰、牛—路加、鹰—马可，与今日通行方案<b>不同</b>。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">4—5 世纪</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>哲罗姆定型 · 奥古斯丁另议</h4>
+          <p>哲罗姆（Jerome）依各福音书开篇内容重新分配，形成通行方案（人-太、狮-可、牛-路、鹰-约），并确定福音书排列次序。奥古斯丁另提方案（人-可、狮-太），但影响较小。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">4—8 世纪</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>图像定型 · 拜占庭时期</h4>
+          <p>早期基督教石棺出现福音作者坐姿像；罗马圣普登齐亚纳教堂马赛克出现环绕"宝座基督"的四活物；拉文纳圣维塔莱教堂、马克西米安象牙宝座、叙利亚《拉布兰福音书》陆续将其定形为图像。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">7 世纪起</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>哲罗姆方案主导西方</h4>
+          <p>哲罗姆的对应方案在西方视觉传统中确立主导地位，通行至今。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">8—15 世纪</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>中世纪高峰</h4>
+          <p>四联像成为基督教艺术最常见图像母题之一：《凯尔经》《麦克德努南福音书》等泥金抄本，沙特尔、巴黎圣母院等哥特式门楣与彩窗，以及法国南部、西班牙的"合成式"人兽头像变体。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="era">文艺复兴至今</div>
+        <div class="dot"></div>
+        <div class="body">
+          <h4>延续与转型</h4>
+          <p>文艺复兴、巴洛克延续传统，四联像进入祭坛画、穹顶装饰与教堂雕像组，并承担"视觉要理问答"功能；在礼仪中还衍生出弥撒四重动作、四枢德等"四位一体"象征。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 对应方案 -->
+  <section id="schemes">
+    <h2>五、历代对应方案之争</h2>
+    <p>教父们普遍接受"四活物＝四福音作者"的框架，但<b>对号方案争了几百年</b>，只有"路加配牛犊"因路加福音开篇的撒迦利亚献祭情节而少有争议。</p>
+    <table>
+      <thead>
+        <tr><th>象征</th><th>爱任纽（约 170）</th><th>哲罗姆（约 400）</th><th>奥古斯丁（约 400）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="hl">人 / 天使</td><td>马太</td><td>马太</td><td>马可</td></tr>
+        <tr><td class="hl">狮子</td><td>约翰</td><td>马可</td><td>马太</td></tr>
+        <tr><td class="hl">牛 / 牛犊</td><td>路加</td><td>路加</td><td>路加</td></tr>
+        <tr><td class="hl">鹰</td><td>马可</td><td>约翰</td><td>约翰</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--ink-soft)">※ 约自 7 世纪起，哲罗姆方案在西方视觉传统中占据主导，并沿用至今。</p>
+
+    <h3>哲罗姆的神学读法：基督生平四阶段</h3>
+    <ul class="plain">
+      <li><b>人（马太）</b>—— 道成肉身 / 降生</li>
+      <li><b>牛（路加）</b>—— 受难 / 十字架牺牲</li>
+      <li><b>狮（马可）</b>—— 复活（父狮吼活幼狮的传说）</li>
+      <li><b>鹰（约翰）</b>—— 升天</li>
+    </ul>
+    <p>四象征还被解释为四种品格：狮子象征力量、牛象征辛勤服事、人代表智慧、鹰代表神圣；或整体代表神所造万物的尊贵代表。</p>
+  </section>
+
+  <!-- 艺术应用 -->
+  <section id="art">
+    <h2>六、中世纪艺术中的四联像</h2>
+    <div class="two-col">
+      <p><b>泥金手抄本：</b>《凯尔经》（约 9 世纪）fol. 290v 把四象征画在一页，是爱尔兰-撒克逊风格的巅峰；《麦克德努南福音书》（9 世纪）中路加甚至被画成牛蹄，象征与作者深度合一。</p>
+      <p><b>宝座基督（Majestas Domini）：</b>罗马圣普登齐亚纳教堂马赛克中，四活物环绕宝座基督，是四联像最经典的构图。</p>
+      <p><b>罗曼式与哥特式建筑：</b>沙特尔主教座堂、巴黎圣母院西立面门楣的"末日审判"场景中，四活物与二十四长老环绕宝座基督；沙特尔南耳堂玫瑰窗还将四福音作者与四大先知（以赛亚、耶利米、以西结、但以理）配成"预表—成全"关系，晚期又与四位拉丁教父并列。</p>
+      <p><b>地方变体：</b>法国南部、西班牙出现"合成式"画法——福音作者戴着各自象征动物的头，如 11 世纪《热洛纳圣礼书》。</p>
+      <p><b>早期范例：</b>阿尔勒的 Concordius 石棺（坐姿作者像）、拉文纳圣维塔莱教堂马赛克、6 世纪马克西米安象牙宝座、586 年《拉布兰福音书》"升天"主题。</p>
+      <p><b>功能：</b>在多数信众不识字的年代，四联像承担"视觉要理问答"——彩窗、门楣、壁画让人记住四福音出处；置于教堂四角，也寓意福音传向"地极四隅"。</p>
+    </div>
+  </section>
+
+  <!-- 神学意涵 -->
+  <section id="meaning">
+    <h2>七、神学意涵与持久影响</h2>
+    <ul class="plain">
+      <li><b>一福音四卷：</b>四象征共同宣告"四卷福音书乃是同一福音"，各从不同角度彰显基督。</li>
+      <li><b>基督学四重：</b>人、牛、狮、鹰对应降生、受难、复活、升天，构成基督救赎工作的完整叙事。</li>
+      <li><b>天地贯通：</b>有翼象征启示来自天上，福音作者是传递神圣启示的天上使者，而非自逞人智。</li>
+      <li><b>礼仪延伸：</b>四活物的"圣哉"颂唱启发了弥撒中的《圣颂》（Sanctus）；天主教传统还衍生出弥撒四重动作、四枢德、教会四大特质等"四位一体"象征。</li>
+      <li><b>经卷次序：</b>由哲罗姆确立的"人—狮—牛—鹰"次序，决定了古抄本与今日圣经中四福音的排列。</li>
+    </ul>
+    <div class="callout">
+      <p>🕊 从公元前 6 世纪以西结的宝座异象，到启示录的分离式改写，经教父嫁接于四福音、哲罗姆锁定通行方案，再到拜占庭马赛克、中世纪彩窗门楣——四联像以<b>"可见的神学"</b>跨越文化与语言，成为基督教图像学中最持久的符号之一。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="glyphs">👤 🦁 🐂 🦅</div>
+  <p>四福音使徒象征体系 · Tetramorph — 从先知异象到中世纪艺术的图像学之旅</p>
+  <p style="margin-top:8px;opacity:.7">人 · 狮 · 牛 · 鹰　|　马太 · 马可 · 路加 · 约翰</p>
+</footer>
+
+</body>
+</html>
