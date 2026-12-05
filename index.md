@@ -25,6 +25,7 @@
 
 # 神学文章
 - [马可福音结构分析](./神学文章/马可福音结构分析.html)
+- [为什么彼得回来了而犹大没有](./神学文章/为什么彼得回来了而犹大没有.html)
 
 <div id="dailyVersesWrapper"></div>
 <script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
