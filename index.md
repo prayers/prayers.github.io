@@ -29,6 +29,7 @@
 - [关于拔示巴的故事](./神学文章/关于拔示巴的故事.html)
 - [神经过](./神学文章/神经过.html)
 - [四福音使徒象征体系](./神学文章/四福音使徒象征体系.html)
+- [列王纪和历代志记叙事差异分析](./神学文章/列王纪和历代志记叙事差异分析.html)
 
 <div id="dailyVersesWrapper"></div>
 <script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
