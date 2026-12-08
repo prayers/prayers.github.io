@@ -14,36 +14,6 @@
 <script src="https://biblewindow.com/widget/votd.js" async></script>
 
 
-<div class="my-verse-box">
-  <script src="https://www.verse-a-day.com/js/cuv.js"></script>
-</div>
-
-
-<div class="verse-picture-card">
-  <div id="dailyVersesWrapper"></div>
-</div>
-
-<script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
-
-<style>
-  .verse-picture-card {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('your-background-image.jpg');
-    background-size: cover;
-    background-position: center;
-    color: #ffffff;
-    padding: 40px 30px;
-    border-radius: 12px;
-    max-width: 500px;
-    text-align: center;
-    font-family: Georgia, serif;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-  .verse-picture-card a {
-    color: #f0e68c;
-    text-decoration: none;
-    font-weight: bold;
-  }
-</style>
 
 ---
 
