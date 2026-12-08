@@ -18,12 +18,6 @@
   <script src="https://www.verse-a-day.com/js/cuv.js"></script>
 </div>
 
-<script src="https://www.biblegateway.com/votd/votd.write.callback.js"></script>
-<script src="https://www.biblegateway.com/votd/get/?format=json&version=CUVS&callback=BG.votdWriteCallback"></script>
-<!-- alternative for no javascript -->
-<noscript>
-<iframe framespacing="0" frameborder="no" src="https://www.biblegateway.com/votd/get/?format=html&version=CUVS">View Verse of the Day</iframe> 
-</noscript> 
 
 <div class="verse-picture-card">
   <div id="dailyVersesWrapper"></div>
