@@ -9,7 +9,24 @@
 ---
 # ✨ 今日经文
 <div id="dailyVersesWrapper"></div>
-<script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
+<script async defer src="https://dailyverses.net/get/verse.js?language=cuvs"></script>
+
+<div class="biblewindow-votd">
+  <a href="https://biblewindow.com/verses">Bible verse of the day</a> by <a href="https://biblewindow.com/">Bible Window</a>
+</div>
+<script src="https://biblewindow.com/widget/votd.js" async></script>
+
+
+<div class="my-verse-box">
+  <script src="https://www.verse-a-day.com/js/cuv.js"></script>
+</div>
+
+<script src="https://www.biblegateway.com/votd/votd.write.callback.js"></script>
+<script src="https://www.biblegateway.com/votd/get/?format=json&version=CUVS&callback=BG.votdWriteCallback"></script>
+<!-- alternative for no javascript -->
+<noscript>
+<iframe framespacing="0" frameborder="no" src="https://www.biblegateway.com/votd/get/?format=html&version=CUVS">View Verse of the Day</iframe> 
+</noscript> 
 ---
 
 # 📖 神学文章
