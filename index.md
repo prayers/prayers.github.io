@@ -30,6 +30,7 @@
 - [神经过](./神学文章/神经过.html)
 - [四福音使徒象征体系](./神学文章/四福音使徒象征体系.html)
 - [列王纪和历代志记叙事差异分析](./神学文章/列王纪和历代志记叙事差异分析.html)
+- [救恩词族对照_新旧约](./神学文章/救恩词族对照_新旧约.html)
 
 <div id="dailyVersesWrapper"></div>
 <script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
