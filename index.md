@@ -13,7 +13,8 @@
 </div>
 <script src="https://biblewindow.com/widget/votd.js" async></script>
 
-
+<div id="dailyVersesWrapper"></div>
+<script async defer src="https://dailyverses.net/get/random.js?language=cuvs"></script>
 
 ---
 
