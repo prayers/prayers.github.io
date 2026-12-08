@@ -3,10 +3,7 @@
 > **学习圣经 · 建立灵修生活 · 一起祷告**
 
 ---
-> **"应当一无挂虑，只要凡事借着祷告、祈求和感谢，将你们所要的告诉神。"
->
-> —— 腓立比书 4:6**
----
+
 # ✨ 今日经文
 <div id="dailyVersesWrapper"></div>
 <script async defer src="https://dailyverses.net/get/verse.js?language=cuvs"></script>
