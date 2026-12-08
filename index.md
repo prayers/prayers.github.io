@@ -27,6 +27,33 @@
 <noscript>
 <iframe framespacing="0" frameborder="no" src="https://www.biblegateway.com/votd/get/?format=html&version=CUVS">View Verse of the Day</iframe> 
 </noscript> 
+
+<div class="verse-picture-card">
+  <div id="dailyVersesWrapper"></div>
+</div>
+
+<script async defer src="https://dailyverses.net/get/verse.js?language=cuv"></script>
+
+<style>
+  .verse-picture-card {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('your-background-image.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    text-align: center;
+    font-family: Georgia, serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .verse-picture-card a {
+    color: #f0e68c;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+
 ---
 
 # 📖 神学文章
